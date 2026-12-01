@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة الوسط والوسيط والمنوال</title>
+<style>
+:root{--paper:#eef6f3;--ink:#1d2b53;--pink:#d6336c;--mark:#ffe066;--ok:#2b8a3e;--bad:#c92a2a;--line:#c5dcd4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh}
+#app{max-width:760px;margin:0 auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:1.25rem;margin:0}
+.chip{background:var(--ink);color:#fff;border-radius:20px;padding:4px 14px;font-size:.9rem}
+.bar{height:8px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .4s}
+.sheet{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.sheet h2{margin:0 0 10px;font-size:1.1rem}
+.lvl{display:inline-block;background:var(--mark);padding:2px 10px;border-radius:4px;font-weight:700;margin-bottom:8px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.c{min-width:52px;text-align:center;font-size:1.4rem;font-weight:700;padding:8px 10px;border:2px solid var(--ink);border-radius:6px;background:#fff;transform:rotate(var(--r,0deg))}
+.c.s{background:var(--mark)}
+label{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:700;flex-wrap:wrap}
+label span.t{flex:1 1 180px}
+input{font:inherit;font-size:1.2rem;width:130px;padding:6px 10px;border:2px solid var(--ink);border-radius:6px;text-align:center;direction:ltr}
+input:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input.ok{background:#d3f9d8;border-color:var(--ok)}input.no{background:#ffe3e3;border-color:var(--bad)}
+.st{width:24px;font-size:1.3rem}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;padding:10px 18px;border:2px solid var(--ink);border-radius:8px;background:var(--pink);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+#fb{margin-top:12px;font-weight:700}
+.ex{margin-top:12px;background:#f1f3f5;border-right:5px solid var(--ink);padding:10px 14px;border-radius:6px;line-height:1.9;font-size:.95rem}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
+th,td{border:1px solid var(--ink);padding:4px 6px;text-align:center}th{background:var(--mark)}
+.big{font-size:2.4rem;font-weight:800;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<div id="app">
+<header><h1>🎯 لعبة الإحصاء: الوسط والوسيط والمنوال</h1><div class="chip">النقاط: <b id="pts">0</b> &nbsp;|&nbsp; الجولة <b id="rn">0</b>/8</div></header>
+<div class="bar"><i id="pb"></i></div>
+<main class="sheet" id="view"></main>
+<p id="demo" style="font-size:.8rem;display:none">⚠ وضع تجريبي: لم يتم العثور على نظام إدارة التعلم، لن تُحفظ النتائج.</p>
+</div>
+<script>
+(function(){
+var API=null,inited=false,done=false,T0=Date.now(),ii=0,attemptNo=0;
+function find(w){var n=0;try{while(!w.API&&w.parent&&w.parent!==w&&n++<10)w=w.parent}catch(e){}return w.API||null}
+API=find(window);if(!API&&window.opener){try{API=find(window.opener)}catch(e){}}
+var S={
+ i:function(){if(API){try{inited=String(API.LMSInitialize(""))==="true"}catch(e){}}},
+ g:function(k){return API&&inited?API.LMSGetValue(k):""},
+ s:function(k,v){if(API&&inited)API.LMSSetValue(k,String(v))},
+ c:function(){if(API&&inited)API.LMSCommit("")},
+ f:function(){if(API&&inited&&!done){done=true;S.s("cmi.core.session_time",hms(Date.now()-T0));API.LMSFinish("")}}
+};
+function p2(n){return(n<10?"0":"")+n}
+function hms(ms){var s=Math.floor(ms/1000);return p2(Math.floor(s/3600))+":"+p2(Math.floor(s/60)%60)+":"+p2(s%60)}
+function $(id){return document.getElementById(id)}
+S.i();
+if(!API)$("demo").style.display="block";
+var raw=S.g("cmi.core.student_name")||"";
+var name=raw.indexOf(",")>-1?raw.split(",").map(function(x){return x.trim()}).reverse().join(" "):raw;
+var st0=S.g("cmi.core.lesson_status");
+if(!st0||st0==="not attempted"||st0==="unknown")S.s("cmi.core.lesson_status","incomplete");
+S.c();
+
+var LV={1:{n:5,min:1,max:10,int:1},2:{n:6,min:2,max:20,int:1},3:{n:8,min:10,max:50,int:0}};
+var LEVELS=[1,1,1,2,2,2,3,3],MAXR=30,PASS=60;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function sumA(a){return a.reduce(function(x,y){return x+y},0)}
+function gen(l){var c=LV[l];
+ for(var t=0;t<5000;t++){var d=[];for(var i=0;i<c.n;i++)d.push(rnd(c.min,c.max));
+  if(c.int&&sumA(d)%c.n)continue;
+  var f={};d.forEach(function(v){f[v]=(f[v]||0)+1});
+  var mx=Math.max.apply(null,Object.keys(f).map(function(k){return f[k]}));if(mx<2)continue;
+  var ms=Object.keys(f).filter(function(k){return f[k]===mx});if(ms.length!==1)continue;
+  return d}
+ return [2,3,3,5,7]}
+function mk(l){var d=gen(l),s=d.slice().sort(function(a,b){return a-b}),n=d.length,sum=sumA(d),f={};
+ d.forEach(function(v){f[v]=(f[v]||0)+1});
+ var mx=0,mode=0;Object.keys(f).forEach(function(k){if(f[k]>mx){mx=f[k];mode=+k}});
+ var med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
+ return{l:l,d:d,s:s,n:n,sum:sum,freq:mx,t:{mean:sum/n,median:med,mode:mode},tol:{mean:l===3?0.05+1e-9:1e-9,median:1e-9,mode:1e-9},att:0,ok:{},pts:0,hint:false,last:{}}}
+function fmt(x){return String(+x.toFixed(3))}
+function num(s){s=String(s).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٫,،]/g,".").replace(/\s/g,"");return s===""?NaN:Number(s)}
+
+var R=[],cur=0,total=0,logA=[];
+var KEYS=["mean","median","mode"],LAB={mean:"الوسط الحسابي",median:"الوسيط",mode:"المنوال"};
+
+function head(){$("pts").textContent=total;$("rn").textContent=Math.min(cur+1,8);$("pb").style.width=(cur/8*100)+"%"}
+
+function start(){
+ attemptNo++;R=LEVELS.map(mk);cur=0;total=0;logA=[];head();
+ $("view").innerHTML='<h2>أهلاً '+(name?name+' ':'')+'👋</h2>'+
+ '<p>أمامك 8 جولات في 3 مستويات. في كل جولة تظهر مجموعة من القيم، والمطلوب حساب:</p>'+
+ '<p><b>الوسط الحسابي</b> (المجموع ÷ العدد) &nbsp;•&nbsp; <b>الوسيط</b> (القيمة الوسطى بعد الترتيب) &nbsp;•&nbsp; <b>المنوال</b> (القيمة الأكثر تكراراً)</p>'+
+ '<div class="ex">لكل جولة محاولتان. كل إجابة صحيحة من المحاولة الأولى = 10 نقاط، ومن الثانية = 5 نقاط. استخدام التلميح يخصم 3 نقاط.<br>النجاح من '+PASS+'% فأكثر.</div>'+
+ '<div class="btns"><button id="go">ابدئي اللعب ▶</button></div>';
+ $("go").onclick=round}
+
+function field(k,r){return'<label><span class="t">'+LAB[k]+(k==="mean"&&r.l===3?' (قرّبي لأقرب جزء من عشرة)':'')+'</span><input id="f_'+k+'" inputmode="decimal" autocomplete="off"><span class="st" id="s_'+k+'"></span></label>'}
+
+function round(){var r=R[cur];head();
+ $("view").innerHTML='<span class="lvl">المستوى '+r.l+'</span><h2>الجولة '+(cur+1)+': احسبي من القيم التالية</h2>'+
+ '<div class="cards" id="cards">'+r.d.map(function(x,i){return'<span class="c" style="--r:'+((i%3-1)*1.5)+'deg">'+x+'</span>'}).join("")+'</div>'+
+ '<div id="hint"></div>'+KEYS.map(function(k){return field(k,r)}).join("")+
+ '<div class="btns"><button id="chk">تحقق ✔</button><button id="hnt" class="sec">💡 تلميح: رتّبي القيم (−3)</button></div><div id="fb"></div><div id="ex"></div>';
+ $("chk").onclick=check;
+ $("hnt").onclick=function(){r.hint=true;this.disabled=true;$("hint").innerHTML='<div class="ex">القيم مرتبة تصاعدياً:<div class="cards">'+r.s.map(function(x){return'<span class="c s">'+x+'</span>'}).join("")+'</div></div>'};
+ $("f_mean").focus()}
+
+function rec(id,resp,correct,good){var p="cmi.interactions."+(ii++)+".";
+ S.s(p+"id",id);S.s(p+"type","fill-in");S.s(p+"student_response",String(resp).substr(0,255));
+ S.s(p+"correct_responses.0.pattern",fmt(correct));S.s(p+"result",good?"correct":"wrong");
+ S.s(p+"time",new Date().toTimeString().substr(0,8))}
+
+function check(){var r=R[cur],ans={};
+ for(var i=0;i<3;i++){var k=KEYS[i];if(r.ok[k])continue;var v=num($("f_"+k).value);
+  if(isNaN(v)){$("fb").innerHTML='<span class="bad-t">أدخلي رقماً في كل خانة غير مكتملة.</span>';return}ans[k]=v}
+ r.att++;
+ KEYS.forEach(function(k){if(r.ok[k])return;var v=ans[k],g=Math.abs(v-r.t[k])<=r.tol[k];
+  r.last[k]=v;rec("r"+(cur+1)+"_"+k+"_a"+r.att,v,r.t[k],g);
+  var inp=$("f_"+k);inp.className=g?"ok":"no";$("s_"+k).textContent=g?"✔":"✘";
+  if(g){r.ok[k]=true;r.pts+=r.att===1?10:5;inp.readOnly=true}});
+ var all=KEYS.every(function(k){return r.ok[k]});
+ if(all||r.att>=2)endRound(all);
+ else $("fb").innerHTML='<span class="bad-t">بعض الإجابات غير صحيحة. لديكِ محاولة أخيرة، راجعي الخانات الحمراء.</span>'}
+
+function endRound(all){var r=R[cur];$("chk").disabled=true;$("hnt").disabled=true;
+ r.score=Math.max(0,r.pts-(r.hint?3:0));total+=r.score;head();
+ var m=r.n%2?'عدد القيم فردي ('+r.n+') فالوسيط هو القيمة رقم '+((r.n+1)/2)+' بعد الترتيب = <b>'+fmt(r.t.median)+'</b>'
+  :'عدد القيم زوجي ('+r.n+') فالوسيط هو متوسط القيمتين '+r.s[r.n/2-1]+' و '+r.s[r.n/2]+' = <b>'+fmt(r.t.median)+'</b>';
+ $("fb").innerHTML=all?'<span class="ok-t">أحسنتِ! حصلتِ على '+r.score+' من '+MAXR+' نقطة.</span>':'<span class="bad-t">انتهت المحاولات. حصلتِ على '+r.score+' من '+MAXR+' نقطة. راجعي الحل:</span>';
+ $("ex").innerHTML='<div class="ex"><b>الترتيب:</b> '+r.s.join(" ، ")+'<br><b>الوسط:</b> '+r.d.join(" + ")+' = '+r.sum+' ÷ '+r.n+' = <b>'+fmt(r.t.mean)+'</b><br><b>الوسيط:</b> '+m+'<br><b>المنوال:</b> القيمة '+r.t.mode+' تكررت '+r.freq+' مرات = <b>'+r.t.mode+'</b></div><div class="btns"><button id="nx">'+(cur<7?'الجولة التالية ◀':'عرض النتيجة ◀')+'</button></div>';
+ var L="ج"+(cur+1)+" ["+r.d.join(",")+"] "+KEYS.map(function(k){var a=r.last[k];return LAB[k]+"="+(a===undefined?"-":fmt(a))+(r.ok[k]?"✓":"✗(الصحيح "+fmt(r.t[k])+")")}).join(" ")+" | نقاط "+r.score;
+ logA.push(L);S.s("cmi.comments",("محاولة "+attemptNo+" :: "+logA.join(" ;; ")).substr(0,4000));
+ S.s("cmi.core.score.min",0);S.s("cmi.core.score.max",100);S.s("cmi.core.score.raw",Math.round(total/(8*MAXR)*100));S.c();
+ $("nx").onclick=function(){cur++;cur<8?round():finish()};$("nx").focus()}
+
+function finish(){var pct=Math.round(total/(8*MAXR)*100),pass=pct>=PASS,stars=pct>=90?3:pct>=75?2:pass?1:0;
+ cur=8;head();$("pb").style.width="100%";
+ S.s("cmi.core.score.raw",pct);S.s("cmi.core.lesson_status",pass?"passed":"failed");S.s("cmi.core.session_time",hms(Date.now()-T0));S.c();
+ var rows=R.map(function(r,i){return"<tr><td>"+(i+1)+"</td><td>"+r.d.join(" ")+"</td>"+KEYS.map(function(k){return'<td class="'+(r.ok[k]?"ok-t":"bad-t")+'">'+(r.last[k]===undefined?"-":fmt(r.last[k]))+(r.ok[k]?"":" ("+fmt(r.t[k])+")")+"</td>"}).join("")+"<td>"+r.score+"</td></tr>"}).join("");
+ $("view").innerHTML='<h2>النتيجة النهائية</h2><div class="big">'+pct+'% '+"⭐".repeat(stars)+'</div><p>'+(pass?'🎉 أحسنتِ، لقد نجحتِ في اللعبة!':'لم تصلي إلى درجة النجاح ('+PASS+'%). جرّبي مرة أخرى.')+'</p>'+
+ '<div style="overflow-x:auto"><table><tr><th>#</th><th>القيم</th><th>الوسط</th><th>الوسيط</th><th>المنوال</th><th>النقاط</th></tr>'+rows+'</table></div>'+
+ '<p style="font-size:.8rem">الأخضر: إجابة صحيحة. الأحمر: إجابتكِ (والصحيح بين قوسين).</p><div class="btns"><button id="again">العبي مرة أخرى 🔄</button></div>';
+ $("again").onclick=start}
+
+window.addEventListener("beforeunload",S.f);window.addEventListener("pagehide",S.f);
+start();
+})();
+</script></body></html>

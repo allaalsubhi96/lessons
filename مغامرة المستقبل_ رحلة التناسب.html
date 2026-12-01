@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة المستقبل: رحلة التناسب</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2b2a;--mute:#5d6b69;--line:#dcd8cc;--acc:#0f766e;--acc2:#b45309;--ok:#15803d;--soft:#e6f2ef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201f;--card:#1c2c2a;--ink:#eef3f1;--mute:#a3b3b0;--line:#334745;--acc:#2dd4bf;--acc2:#fbbf24;--ok:#4ade80;--soft:#223a37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14201f;--card:#1c2c2a;--ink:#eef3f1;--mute:#a3b3b0;--line:#334745;--acc:#2dd4bf;--acc2:#fbbf24;--ok:#4ade80;--soft:#223a37;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.45rem;margin:.2em 0}h2{font-size:1.2rem;margin:.2em 0 .5em}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.hero{border-radius:16px;padding:14px 16px 18px;margin-bottom:10px;color:#fff;background:linear-gradient(135deg,#0b1026,#1b1f4a 60%,#0e3b43);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#db161b 33%,#fff 33% 66%,#008000 66%)}
+.hero h1{color:#fff}.hero .sub{color:#c9d3ff;margin:0}
+.sky{background:#0b1026;border-color:#2a3a7a;color:#fff;padding:10px}
+.fleet{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.9rem}
+.fleet span{background:#16224f;border:1px solid #3b4c93;border-radius:99px;padding:0 10px}
+.fleet span.me{border-color:#fbbf24}
+.flash{background:linear-gradient(90deg,#db161b,#008000);color:#fff;text-align:center;font-weight:700;border-radius:12px;padding:10px;margin:8px 0;animation:fin .5s}
+@keyframes fin{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+.badge{display:inline-block;background:var(--soft);color:var(--acc);border-radius:99px;padding:0 12px;font-size:.85rem}
+button.b,input{font:inherit;border-radius:10px;border:1px solid var(--line);padding:8px 14px;background:var(--card);color:var(--ink)}
+button.b{cursor:pointer}button.b.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+:root[data-theme="dark"] button.b.p{color:#06201d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.b.p{color:#06201d}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lm{width:92px;flex:none;color:var(--acc2);background:var(--soft);border-radius:12px;padding:4px}
+.q{border-top:1px dashed var(--line);padding:10px 0}.q:first-of-type{border:0}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--soft);padding:0 10px;border-radius:8px;font-family:Georgia,"Noto Naskh Arabic",serif;font-size:1.05rem}
+details summary{cursor:pointer;color:var(--acc);font-size:.9rem}
+.formula{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.formula{grid-template-columns:1fr}}
+.formula>div{background:var(--soft);border-radius:12px;padding:10px 14px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.me td{font-weight:700;color:var(--acc)}
+.pts{display:flex;gap:4px;flex-wrap:wrap}.pts button{padding:2px 10px}
+.big{font-size:2rem;font-weight:700;color:var(--acc2)}
+.lvl{border-right:5px solid var(--acc);padding-right:12px;margin:10px 0}
+.note{color:var(--mute);font-size:.9rem}
+.vp{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.vp label{cursor:pointer;font-size:1.8rem;border:2px solid var(--line);border-radius:12px;padding:2px 10px}.vp label.on{border-color:var(--acc2);background:var(--soft)}
+.tb{direction:rtl;margin:8px 0;font-size:.95rem}.tb th{background:var(--card)}
+.qr{width:min(300px,80%);margin:0 auto;background:#fff;padding:10px;border-radius:12px}.qr svg{width:100%;height:auto;display:block}
+.tm{font-size:2.6rem;font-weight:700;color:var(--acc2);direction:ltr;line-height:1.2;display:inline-block}
+.timer.low .tm{color:#dc2626}.timer.end{border-color:#dc2626}.timer.end .tm{color:#dc2626}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.95rem;line-height:1.25}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.bdw{margin:8px 0}.bdw canvas{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair;display:block;margin-top:8px}
+button.pc{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid var(--line);font-size:1rem}button.pc.on{border-color:var(--acc2)}
+select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+sup{font-size:.7em}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><h1>🚀 مغامرة المستقبل: رحلة التناسب</h1>
+  <p class="sub">التناسب الطردي والعكسي في الحدود الجبرية — نسافر بمركباتنا المتطورة حول العالم، وكل دولة تحدٍّ جديد 🌍</p></div>
+  <div id="app"><p class="note">جاري التحميل…</p></div>
+</div>
+<script>
+var CO=[{c:"سلطنة عُمان",f:"🇴🇲",city:"مسقط",x:662,y:184},{c:"اليابان",f:"🇯🇵",city:"طوكيو",x:888,y:151},{c:"بريطانيا",f:"🇬🇧",city:"لندن",x:492,y:98},{c:"روسيا",f:"🇷🇺",city:"موسكو",x:604,y:95},{c:"الجزائر",f:"🇩🇿",city:"الجزائر العاصمة",x:508,y:148}];
+var CONT=["578,50 611,69 667,56 778,42 1000,60 960,95 889,111 861,150 839,167 806,194 800,222 764,222 722,230 703,194 680,190 661,183 639,167 600,153 583,125 600,100","472,150 475,130 500,111 520,95 528,56 583,56 600,70 583,125 569,150 533,144 505,152","486,112 498,108 497,88 486,86 483,100","453,208 472,167 528,147 589,164 619,217 642,219 611,264 597,319 556,347 533,300 525,239 478,236","861,150 878,145 900,125 893,120 880,135 865,140","819,306 861,283 903,292 925,328 903,356 819,344"];
+var LM=['<svg viewBox="0 0 80 60"><g fill="currentColor"><rect x="8" y="32" width="64" height="24"/><rect x="30" y="14" width="20" height="18"/><rect x="26" y="9" width="28" height="6"/><rect x="4" y="26" width="14" height="30"/><rect x="62" y="26" width="14" height="30"/></g><path d="M34 56v-12a6 6 0 0 1 12 0v12z" fill="#0b1026"/></svg>',
+'<svg viewBox="0 0 80 60"><circle cx="58" cy="14" r="8" fill="#db161b"/><polygon points="6,56 40,12 74,56" fill="currentColor"/><polygon points="31,24 40,12 49,24 44,27 40,24 36,27" fill="#fff"/></svg>',
+'<svg viewBox="0 0 80 60"><g fill="currentColor"><rect x="30" y="16" width="20" height="40"/><polygon points="30,16 40,2 50,16"/><rect x="12" y="40" width="18" height="16"/></g><circle cx="40" cy="27" r="6" fill="#fff"/><path d="M40 23v4h3" stroke="#0b1026" fill="none"/></svg>',
+'<svg viewBox="0 0 80 60"><g fill="currentColor"><rect x="14" y="36" width="52" height="20"/><rect x="34" y="20" width="12" height="16"/></g><g fill="#db161b"><ellipse cx="40" cy="14" rx="8" ry="10"/><ellipse cx="20" cy="30" rx="6" ry="8"/><ellipse cx="60" cy="30" rx="6" ry="8"/></g></svg>',
+'<svg viewBox="0 0 80 60"><g fill="currentColor"><polygon points="12,56 22,6 32,56"/><polygon points="30,56 40,6 50,56"/><polygon points="48,56 58,6 68,56"/></g><rect x="8" y="54" width="64" height="4" fill="#008000"/></svg>'];
+var VEH=["🚀","🛸","🚁","🛰️","🚄","🏎️"],flash=0,cv="🚀",prev=0;
+function qs(a,intro,pre){return (intro?'<p>'+intro+'</p>':'')+a.map(function(q,i){return '<div class="q">'+eq(q[0])+'<details><summary>الإجابة</summary><b>'+eq(q[1])+'</b></details>'+(pre?board(pre+i):'')+'</div>'}).join('')}
+function eq(s){return s.replace(/\{([^}]*)\}/g,'<span class="eq">$1</span>').replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/²/g,'<sup>٢</sup>')}
+var STAGES=[
+{n:"التعلم القبلي",i:"✏️",t:"حل معادلات بسيطة",h:function(){return qs([
+["{ص = ٤ س} ، أوجد ص عندما {س = ٣}","{ص = ٤ × ٣ = ١٢} (تناسب طردي)"],
+["{س × ص = ١٨} ، أوجد س عندما {ص = ٩}","{س × ٩ = ١٨} ⇐ {س = ١٨ ÷ ٩ = ٢} (تناسب عكسي)"],
+["{٤ = [س|ص]} ، أوجد س عندما {ص = ٥}","{س = ٤ × ٥ = ٢٠} (س ÷ ص ثابت: تناسب طردي)"],
+["{ص = [١٢|س²]} ، أوجد ص عندما {س = ٢}","{ص = ١٢ ÷ ٢² = ١٢ ÷ ٤ = ٣}"]],"حلّوا على السبورة تحت كل مسألة، ثم افتحوا الإجابة للتحقق:","p")}},
+{n:"التمهيد",i:"🌍",t:"التعلم الواقعي",h:function(){return '<div class="formula"><div><div style="font-size:2rem">🏪🍪🪙</div><b>🍪 الموقف الأول: الشراء من الجمعية</b><br>تشتري طالبة بسكويتاً من جمعية المدرسة، وسعر البسكويتة الواحدة ٥٠ بيسة. نسمّي المبلغ بالبيسات <b>س</b> وعدد البسكويت <b>ص</b>.<table class="tb"><tr><th>س (بيسة)</th><td>١٠٠</td><td>٢٠٠</td><td>٣٠٠</td><td>٤٠٠</td></tr><tr><th>ص (بسكويتة)</th><td>٢</td><td>٤</td><td>٦</td><td>٨</td></tr></table>عند زيادة المبلغ س يزداد عدد البسكويت ص بنفس النسبة.</div><div><div style="font-size:2rem">✂️🎊🇴🇲👩‍🎓</div><b>🇴🇲 الموقف الثاني: صنع زينة العيد الوطني</b><br>تصنع الطالبات كمية ثابتة من الزينة، وتحتاج طالبة واحدة إلى ١٢ دقيقة. نسمّي عدد الطالبات <b>س</b> والوقت المستغرق بالدقائق <b>ص</b>.<table class="tb"><tr><th>س (طالبات)</th><td>١</td><td>٢</td><td>٣</td><td>٤</td></tr><tr><th>ص (دقيقة)</th><td>١٢</td><td>٦</td><td>٤</td><td>٣</td></tr></table>عند زيادة عدد الطالبات س يقل الوقت ص.</div></div><p>💬 ناقشوا في مجموعتكم: ما الفرق بين الموقفين؟ وماذا تلاحظون عند حساب ص ÷ س في الموقف الأول، وس × ص في الموقف الثاني؟ وأعطوا مثالاً ثالثاً من حياتكم لكل نوع.</p><details><summary>الفكرة</summary>الموقف الأول <b>تناسب طردي</b> (أحدهما يزيد فيزيد الآخر)، والثاني <b>تناسب عكسي</b> (أحدهما يزيد فيقل الآخر). والناتج ثابت في كل موقف: في الأول ص ÷ س = ٢ ÷ ١٠٠ = ٠٫٠٢، وفي الثاني س × ص = ١٢.</details>'}},
+{n:"أمثلة",i:"💡",t:"من الواقع إلى الجبر",h:function(){return '<div class="formula"><div><b>التناسب الطردي</b><br>'+eq('{ص = ك × س}')+'<br>أي أن '+eq('{ص ÷ س = ك}')+' (ثابت)</div><div><b>التناسب العكسي</b><br>'+eq('{ص = ك ÷ س}')+'<br>أي أن '+eq('{س × ص = ك}')+' (ثابت)</div></div>'+
+'<div class="card"><b>مثال 1 (طردي):</b> ص تتناسب طردياً مع س، وص = 6 عندما س = 2. أوجد ص عندما س = 5.<details><summary>الحل</summary>ك = 6 ÷ 2 = 3 ⇐ '+eq('{ص = 3 س}')+' ⇐ ص = 3 × 5 = <b>15</b></details>'+board('e1')+'</div>'+
+'<div class="card"><b>مثال 2 (عكسي):</b> ص تتناسب عكسياً مع س، وص = 12 عندما س = 2. أوجد ص عندما س = 6.<details><summary>الحل</summary>ك = 12 × 2 = 24 ⇐ '+eq('{ص = 24 ÷ س}')+' ⇐ ص = 24 ÷ 6 = <b>4</b></details>'+board('e2')+'</div>'+
+'<div class="card"><b>مثال 3 (طردي مع المربع):</b> إذا علمت أن '+eq('{م = ٣٦}')+' عندما '+eq('{ر = ٣}')+'، وأن م تتناسب طردياً مع '+eq('{ر²}')+'، فأوجد قيمة م عندما '+eq('{ر = ١٠}')+'.<details><summary>الحل</summary>م تتناسب طردياً مع ر² ⇐ '+eq('{م = ك ر²}')+'<br>'+eq('{٣٦ = ك × ٣² = ٩ ك}')+' ⇐ ك = ٤<br>'+eq('{م = ٤ ر²}')+' ⇐ '+eq('{م = ٤ × ١٠² = ٤ × ١٠٠ = ٤٠٠}')+'</details>'+board('e3')+'</div>'}},
+{n:"تقويم التعلم",i:"🤝",t:"تعلم تعاوني",h:function(){return '<p>وزّعوا الأدوار: <b>قارئ</b> · <b>كاتب</b> · <b>مراجع</b> · <b>متحدث</b>. ثم حلّوا معاً:</p>'+qs([
+["ص تتناسب طردياً مع س، وص = ١٠ عندما س = ٢. أوجد ص عندما س = ٧.","ك = ٥ ، {ص = ٥ س} ، ص = ٣٥"],
+["ص تتناسب عكسياً مع س، وص = ٣ عندما س = ٨. أوجد س عندما ص = ٦.","ك = ٢٤ ، س = ٢٤ ÷ ٦ = ٤"],
+["حدّدوا نوع التناسب: {ص = ٥ س} ، {س × ص = ١٨} ، {ص = س ÷ ٤} ، {ص = ١٢ ÷ س}","طردي ، عكسي ، طردي ، عكسي"]],"حلّوا على السبورة تحت كل مسألة ثم أخبروا المعلم لتقييم مجموعتكم:","k")}},
+{n:"التقويم الختامي",i:"🏆",t:"تفريد التعلم",h:function(){return '<p>اختر مستواك وحلّ بمفردك، ثم تحقق من إجابتك:</p>'+
+'<div class="lvl"><b>⭐ المستوى الأول</b>'+qs([["{ص = 5 س} . أوجد ص عندما س = 2","10"],["{س × ص = 20} . أوجد ص عندما س = 5","4"]],"","f1")+'</div>'+
+'<div class="lvl"><b>⭐⭐ المستوى الثاني</b>'+qs([["ص تتناسب طردياً مع س، وص = 21 عندما س = 3. أوجد العلاقة وقيمة ص عندما س = 10","{ص = 7 س} ، ص = 70"]],"","f2")+'</div>'+
+'<div class="lvl"><b>⭐⭐⭐ المستوى الثالث</b>'+qs([["ص تتناسب عكسياً مع س، وص = 4 عندما س = 9. أوجد س عندما ص = 12","ك = 36 ، س = 3"],["ص تتناسب طردياً مع (س + 1)، وص = 12 عندما س = 3. أوجد ص عندما س = 7","ك = 3 ، {ص = 3 (س + 1)} ، ص = 24"]],"","f3")+'</div>'}}
+];
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+var db,uid,isT=false,stage=-1,view=0,groups={},points={},ready=false,failed=false,DUR=[300,300,420,600,600],S={stage:-1,dur:300,run:false,end:0,left:300},ST={},bt={},wq=Promise.resolve(),drawing=0,pend=0,OPEN={},viewG='',unsub=null,PEN={},BS={},SHARE='https://claude.ai/artifact/CPUFGdDY4TRVkMHoCX8P7P';
+var app=document.getElementById('app');
+function vOf(id){var g=groups[id];return (g&&g.v)||VEH[parseInt(id.slice(-3),36)%VEH.length||0]}
+function seg(i){var a=CO[i],b=CO[i+1];return 'M'+a.x+' '+a.y+' Q'+((a.x+b.x)/2)+' '+(Math.min(a.y,b.y)-40-Math.abs(a.x-b.x)*.12)+' '+b.x+' '+b.y}
+function worldMap(){
+  var h='<svg viewBox="420 30 560 320" role="img" aria-label="خريطة العالم" style="width:100%;height:auto;display:block;border-radius:10px"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a46"/><stop offset="1" stop-color="#0d2a5c"/></linearGradient></defs><rect x="420" y="30" width="560" height="320" fill="url(#sea)"/>',g,i;
+  for(g=450;g<980;g+=60)h+='<line x1="'+g+'" y1="30" x2="'+g+'" y2="350" stroke="#1d3a78" stroke-width=".6"/>';
+  for(g=60;g<350;g+=50)h+='<line x1="420" y1="'+g+'" x2="980" y2="'+g+'" stroke="#1d3a78" stroke-width=".6"/>';
+  CONT.forEach(function(p){h+='<polygon points="'+p+'" fill="#27468a" stroke="#4d73c9" stroke-width="1.2" stroke-linejoin="round"/>'});
+  for(i=0;i<4;i++)h+='<path d="'+seg(i)+'" fill="none" stroke="'+(i<stage?'#fbbf24':'#6f86c9')+'" stroke-width="'+(i<stage?3:2)+'"'+(i<stage?'':' stroke-dasharray="6 6"')+'/>';
+  CO.forEach(function(c,i){
+    var open=isT||i<=stage;
+    h+='<g data-n="'+i+'" style="cursor:'+(open?'pointer':'not-allowed')+'" opacity="'+(open?1:.5)+'"><circle cx="'+c.x+'" cy="'+c.y+'" r="26" fill="transparent"/>';
+    if(i==stage)h+='<circle cx="'+c.x+'" cy="'+c.y+'" r="11" fill="none" stroke="#fbbf24" stroke-width="2"><animate attributeName="r" values="11;26" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></circle>';
+    h+='<circle cx="'+c.x+'" cy="'+c.y+'" r="11" fill="'+(i<stage?'#15803d':i==stage?'#fbbf24':'#16224f')+'" stroke="'+(i==view?'#5eead4':'#fff')+'" stroke-width="'+(i==view?3.5:2)+'"/><text x="'+c.x+'" y="'+(c.y+4.5)+'" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">'+(i<stage?'✓':(i+1))+'</text><text x="'+c.x+'" y="'+(c.y+30)+'" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">'+c.f+' '+c.c+'</text></g>';
+  });
+  var ids=Object.keys(groups),n=ids.length,c=CO[stage];
+  if(flash&&prev>=0&&stage==prev+1){h+='<g><text font-size="30" text-anchor="middle">🚀</text><animateMotion dur="2.5s" path="'+seg(prev)+'" fill="freeze"/></g>'}
+  else{var st=Math.min(36,150/Math.max(n,1));ids.forEach(function(id,j){var a=(-90+(j-(n-1)/2)*st)*Math.PI/180;h+='<text x="'+(c.x+36*Math.cos(a))+'" y="'+(c.y+36*Math.sin(a)+8)+'" text-anchor="middle" font-size="22"'+(id==uid?' style="filter:drop-shadow(0 0 4px #fbbf24)"':'')+'>'+vOf(id)+'</text>'})}
+  return h+'</svg>';
+}
+function fleetHtml(){var ids=Object.keys(groups);if(!ids.length)return '';return '<div class="fleet"><b>المركبات في '+CO[stage].c+':</b>'+ids.map(function(id){return '<span class="'+(id==uid?'me':'')+'">'+vOf(id)+' '+esc(groups[id].name)+'</span>'}).join('')+'</div>'}
+function boardHtml(){
+  var arr=Object.keys(groups).map(function(id){return {id:id,name:groups[id].name,p:(points[id]&&points[id].v)||0}}).sort(function(a,b){return b.p-a.p});
+  if(!arr.length)return '<p class="note">لم تنضم أي مجموعة بعد. شاركوا رابط الصفحة مع المجموعات.</p>';
+  return '<table>'+arr.map(function(g,i){return '<tr class="'+(g.id==uid?'me':'')+'"><td>'+(i==0&&g.p>0?'🥇':i+1)+'</td><td>'+vOf(g.id)+' '+esc(g.name)+(g.id==uid?' (أنتم)':'')+'</td><td><b>'+g.p+'</b> نقطة</td>'+(isT?'<td><div class="pts">'+[1,2,5,-1].map(function(d){return '<button class="b" data-g="'+g.id+'" data-d="'+d+'">'+(d>0?'+':'')+d+'</button>'}).join('')+'</div></td>':'')+'</tr>'}).join('')+'</table>';
+}
+function each(sel,f){Array.prototype.forEach.call(app.querySelectorAll(sel),f)}
+function renderMain(){
+  if(failed){app.innerHTML='<div class="card">تعذّر الاتصال بقاعدة البيانات. افتحوا الرابط من حساب مسجّل الدخول.</div>';return}
+  if(!ready){return}
+  var mine=groups[uid];
+  if(!isT&&!mine){
+    app.innerHTML='<div class="card"><h2>🚀 أهلاً بكم في مغامرة المستقبل</h2><p>اختاروا مركبتكم واكتبوا اسم مجموعتكم للانضمام إلى الرحلة:</p><div class="vp">'+VEH.map(function(v){return '<label data-v="'+v+'" class="'+(v==cv?'on':'')+'">'+v+'</label>'}).join('')+'</div><div class="row"><input id="gn" maxlength="24" placeholder="اسم المجموعة"><button class="b p" id="join">انضمام</button></div></div>';
+    each('.vp label',function(l){l.onclick=function(){cv=l.dataset.v;each('.vp label',function(x){x.className=x.dataset.v==cv?'on':''})}});
+    document.getElementById('join').onclick=join;document.getElementById('gn').onkeydown=function(e){if(e.key=='Enter')join()};return}
+  var s=STAGES[view],c=CO[view],my=(points[uid]&&points[uid].v)||0;
+  var top=isT?'<div class="card"><div class="row"><span class="badge">وضع المعلم</span><button class="b" id="prev">▶ المحطة السابقة</button><button class="b p" id="next">المحطة التالية ◀</button><span class="note">اضغط على أي دولة في الخريطة للانتقال إليها. ينتقل الجميع معك تلقائياً، والطلاب يعودون للمحطات السابقة فقط.</span></div><div class="row" style="margin-top:8px">👁️ عرض سبورات مجموعة: <select id="vg">'+vgOpts()+'</select></div></div>'
+   :'<div class="card row" style="justify-content:space-between"><div><span class="badge">مجموعة</span> '+vOf(uid)+' <b>'+esc(mine.name)+'</b></div><div>النقاط: <span class="big">'+my+'</span></div></div>';
+  var back=(!isT&&view!=stage)?'<button class="b" id="cur">العودة إلى المحطة الحالية ↩</button>':'';
+  app.innerHTML=top+timerHtml()+(flash?'<div class="flash">🚀 انطلقت المركبات إلى '+CO[stage].f+' '+CO[stage].c+' — '+CO[stage].city+'</div>':'')+'<div class="card sky">'+worldMap()+fleetHtml()+'</div><div class="card"><div class="row"><div class="lm">'+LM[view]+'</div><div><span class="badge">'+c.f+' '+c.c+' · '+c.city+' · المحطة '+(view+1)+' من 5'+(view==stage?' · الحالية':'')+'</span><h2>'+s.i+' '+s.n+' — '+s.t+'</h2></div></div>'+s.h()+'<p>'+back+'</p></div><div class="card"><h2>🏅 لوحة النقاط</h2>'+boardHtml()+'</div>';
+  each('[data-n]',function(b){b.onclick=function(){var n=+b.dataset.n;if(isT){setStage(n)}else if(n<=stage){view=n;render()}}});
+  each('[data-g]',function(b){b.onclick=function(){addPts(b.dataset.g,+b.dataset.d)}});
+  var p=document.getElementById('prev'),n=document.getElementById('next'),cu=document.getElementById('cur');
+  if(p)p.onclick=function(){setStage(Math.max(-1,stage-1))};if(n)n.onclick=function(){setStage(Math.min(4,stage+1))};if(cu)cu.onclick=function(){view=stage;render()};
+}
+function toAr(s){return s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)})}
+function ar(){var w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){if(/[0-9]/.test(n.nodeValue))n.nodeValue=toAr(n.nodeValue)})}
+function rem(){return S.run?Math.max(0,Math.round((S.end-Date.now())/1000)):S.left}
+function fmt(r){var m=Math.floor(r/60),s=r%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function tcls(r){return 'card timer'+(S.run&&r==0?' end':S.run&&r<=30?' low':'')}
+function timerHtml(){var r=rem();
+  var tc=isT?'<div class="row"><button class="b p" data-t="'+(S.run?'pause':'start')+'">'+(S.run?'⏸ إيقاف مؤقت':'▶ ابدأ المؤقت')+'</button><button class="b" data-t="reset">↺ إعادة</button><button class="b" data-t="plus">+ ١ دقيقة</button><button class="b" data-t="minus">− ١ دقيقة</button></div>':'';
+  return '<div id="tbox" class="'+tcls(r)+'"><div class="row" style="justify-content:space-between"><div><span class="badge">⏱️ مؤقت المحطة</span><br><span class="tm" id="tm">'+fmt(r)+'</span> <b id="te">'+(S.run&&r==0?'⏰ انتهى الوقت!':'')+'</b></div>'+tc+'</div></div>'}
+function tick(){var b=document.getElementById('tbox');if(!b)return;var r=rem();b.className=tcls(r);document.getElementById('tm').textContent=toAr(fmt(r));document.getElementById('te').textContent=(S.run&&r==0)?'⏰ انتهى الوقت!':''}
+function tmAct(a){var r=rem();
+  if(a=='start'){if(r==0)r=S.dur;S.left=r;S.end=Date.now()+r*1000;S.run=true}
+  else if(a=='pause'){S.left=r;S.run=false}
+  else if(a=='reset'){S.left=S.dur;S.run=false}
+  else if(a=='plus'){S.dur+=60;if(S.run)S.end+=60000;else S.left+=60}
+  else if(a=='minus'&&S.dur>60){S.dur-=60;if(S.run)S.end-=60000;else S.left=Math.max(0,S.left-60)}
+  render();save()}
+function save(){db.doc('state/lesson').set(S).catch(function(){})}
+function qrSvg(){try{var q=qrcode(0,'M');q.addData(SHARE);q.make();return q.createSvgTag(5,2)}catch(e){return '<p class="note" style="color:#000">تعذّر رسم الباركود، استخدموا الرابط أدناه</p>'}}
+function chips(){var ids=Object.keys(groups);return '<div class="card sky"><b>المجموعات المنضمة (<span>'+ids.length+'</span>):</b><div class="fleet">'+(ids.length?ids.map(function(id){return '<span class="'+(id==uid?'me':'')+'">'+vOf(id)+' '+esc(groups[id].name)+'</span>'}).join(''):'<span>بانتظار المجموعات…</span>')+'</div></div>'}
+function renderLobby(){
+  var mine=groups[uid];
+  if(!isT&&!mine){renderMain();return}
+  var my=(points[uid]&&points[uid].v)||0;
+  var head=isT?'<div class="card" style="text-align:center"><span class="badge">وضع المعلم</span><h2>🛰️ قاعة الانطلاق</h2><p>امسحوا الباركود بكاميرا الجوال، ثم اختاروا مركبتكم واكتبوا اسم مجموعتكم</p><div class="qr">'+qrSvg()+'</div><p class="note" style="direction:ltr;word-break:break-all">'+SHARE+'</p><p><button class="b p" id="go">🚀 انطلاق الرحلة</button></p></div>'
+   :'<div class="card row" style="justify-content:space-between"><div><span class="badge">مجموعة</span> '+vOf(uid)+' <b>'+esc(mine.name)+'</b></div><div>النقاط: <span class="big">'+my+'</span></div></div><div class="card" style="text-align:center"><h2>✅ تم تسجيل مجموعتكم</h2><p>بانتظار إشارة الانطلاق من المعلم… 🚀</p></div>';
+  app.innerHTML=head+chips()+'<div class="card"><h2>🏅 لوحة النقاط</h2>'+boardHtml()+'</div>';
+  var g=document.getElementById('go');if(g)g.onclick=function(){setStage(0)};
+  each('[data-g]',function(b){b.onclick=function(){addPts(b.dataset.g,+b.dataset.d)}});
+}
+function board(id){var cols=['#111','#1d4ed8','#dc2626','#15803d','#fff'];
+  var tl=isT?'<span class="note">👁️ سبورة المجموعة المختارة (للعرض فقط)</span>':'<div class="row">'+cols.map(function(c){return '<button class="b pc'+((PEN[id]||'#111')==c?' on':'')+'" data-q="'+id+'" data-c="'+c+'" style="background:'+c+'" title="'+(c=='#fff'?'ممحاة':'قلم')+'">'+(c=='#fff'?'🧽':'')+'</button>'}).join('')+'<button class="b" data-u="'+id+'">↩ تراجع</button><button class="b" data-x="'+id+'">🗑️ مسح</button><span class="note" data-s="'+id+'">'+(BS[id]||'')+'</span></div>';
+  return '<details><summary>🖊️ السبورة — اكتبوا الحل هنا ويُحفظ تلقائياً</summary><div class="bdw">'+tl+'<canvas data-b="'+id+'" width="800" height="320"></canvas></div></details>'}
+function stat(q){var e=app.querySelector('[data-s="'+q+'"]');if(e)e.textContent=BS[q]||''}
+function saveBoard(q){BS[q]='… جاري الحفظ';stat(q);clearTimeout(bt[q]);bt[q]=setTimeout(function(){bt[q]=0;var o={};o[q]=JSON.stringify(ST[q]||[]);wq=wq.then(function(){return db.doc('boards/'+uid).update(o).catch(function(){var all={};Object.keys(ST).forEach(function(k){all[k]=JSON.stringify(ST[k])});return db.doc('boards/'+uid).set(all)})}).then(function(){BS[q]='✓ تم الحفظ';stat(q)},function(){BS[q]='⚠ تعذّر الحفظ';stat(q)})},700)}
+function paint(cv){var q=cv.dataset.b,x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.lineCap='round';x.lineJoin='round';(ST[q]||[]).forEach(function(s){var p=s.p;x.strokeStyle=s.c;x.lineWidth=s.w;x.beginPath();x.moveTo(p[0],p[1]);if(p.length==2)x.lineTo(p[0]+.1,p[1]);for(var i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.stroke()})}
+function initBoards(){each('canvas[data-b]',function(cv){paint(cv);if(isT)return;var q=cv.dataset.b,cur=null;
+  function pt(e){var r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)*cv.width/r.width),Math.round((e.clientY-r.top)*cv.height/r.height)]}
+  cv.onpointerdown=function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=1;var c=PEN[q]||'#111';cur={c:c,w:c=='#fff'?24:3,p:pt(e)};(ST[q]=ST[q]||[]).push(cur);paint(cv)};
+  cv.onpointermove=function(e){if(!cur)return;var p=pt(e),l=cur.p;if(Math.abs(p[0]-l[l.length-2])+Math.abs(p[1]-l[l.length-1])<3)return;var x=cv.getContext('2d');x.strokeStyle=cur.c;x.lineWidth=cur.w;x.lineCap='round';x.beginPath();x.moveTo(l[l.length-2],l[l.length-1]);x.lineTo(p[0],p[1]);x.stroke();l.push(p[0],p[1])};
+  var up=function(){if(!cur)return;cur=null;drawing=0;saveBoard(q);if(pend){pend=0;render()}};
+  cv.onpointerup=up;cv.onpointercancel=up})}
+function sub(){if(unsub){unsub();unsub=null}ST={};var t=isT?viewG:uid;if(!t)return;unsub=db.doc('boards/'+t).onSnapshot(function(s){var d=s.data()||{};if(!drawing)Object.keys(d).forEach(function(k){if(bt[k])return;try{ST[k]=JSON.parse(d[k])}catch(e){}});each('canvas[data-b]',paint)},function(){})}
+function vgOpts(){return '<option value="">— اختر —</option>'+Object.keys(groups).map(function(id){return '<option value="'+id+'"'+(id==viewG?' selected':'')+'>'+esc(groups[id].name)+'</option>'}).join('')}
+app.addEventListener('toggle',function(e){var d=e.target;if(d&&d.dataset&&d.dataset.k)OPEN[d.dataset.k]=d.open},true);
+function render(){
+  if(drawing){pend=1;return}
+  if(failed||!ready){renderMain();return}
+  if(stage<0)renderLobby();else renderMain();
+  each('[data-t]',function(b){b.onclick=function(){tmAct(b.dataset.t)}});
+  each('[data-q]',function(b){b.onclick=function(){var q=b.dataset.q;PEN[q]=b.dataset.c;each('[data-q="'+q+'"]',function(x){x.classList.toggle('on',x==b)})}});
+  each('[data-u]',function(b){b.onclick=function(){var q=b.dataset.u;(ST[q]||[]).pop();each('canvas[data-b="'+q+'"]',paint);saveBoard(q)}});
+  each('[data-x]',function(b){b.onclick=function(){var q=b.dataset.x;ST[q]=[];each('canvas[data-b="'+q+'"]',paint);saveBoard(q)}});
+  var vg=document.getElementById('vg');if(vg)vg.onchange=function(){viewG=vg.value;sub();each('canvas[data-b]',paint)};
+  each('details',function(d,i){var k=stage+':'+view+':'+i;d.dataset.k=k;if(OPEN[k])d.open=true});
+  initBoards();
+  ar();
+}
+function go(){flash=1;setTimeout(function(){flash=0;render()},3500)}
+function join(){var v=document.getElementById('gn').value.trim();if(!v)return;db.doc('groups/'+uid).set({name:v.slice(0,24),v:cv}).catch(function(){alert('تعذّر الانضمام')})}
+function setStage(n){if(n!=stage){prev=stage;if(n>=0)go()}var D=DUR[Math.max(n,0)];stage=n;view=Math.max(n,0);S={stage:n,dur:D,run:false,end:0,left:D};render();save()}
+function addPts(g,d){var cur=(points[g]&&points[g].v)||0;db.doc('points/'+g).set({v:Math.max(0,cur+d)}).catch(function(){})}
+function keep(snap){var o={};snap.docs.forEach(function(d){o[d.id]=d.data()});return o}
+(async function(){
+  try{
+    var user=await claude.use('user'),d=await claude.use('db');
+    if(!d||!user){failed=true;render();return}
+    db=d;uid=await user.id();isT=await user.canEdit();
+    var t=setTimeout(function(){if(!ready){failed=true;render()}},10000);
+    db.doc('state/lesson').onSnapshot(function(s){var d=s.data()||{};var ns=typeof d.stage=='number'?d.stage:-1;var moved=ns!=stage;if(moved)prev=stage;stage=ns;S={stage:ns,dur:d.dur||300,run:!!d.run,end:d.end||0,left:typeof d.left=='number'?d.left:(d.dur||300)};if(moved||!ready)view=Math.max(stage,0);if(moved&&ready&&!flash&&ns>=0)go();ready=true;clearTimeout(t);render()});
+    db.collection('groups').onSnapshot(function(s){groups=keep(s);render()});
+    db.collection('points').onSnapshot(function(s){points=keep(s);render()});setInterval(tick,1000);sub();
+  }catch(e){failed=true;render()}
+})();
+</script>
+</body>
+</html>
